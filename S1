@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>خطنا الخاص</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; background: #121212; color: #fff; text-align: center; }
+        .header { background: #1f1f1f; padding: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .status-dot { height: 10px; width: 10px; background-color: #2e7d32; border-radius: 50%; display: inline-block; }
+        .nav { display: flex; justify-content: space-around; background: #1f1f1f; padding: 10px 0; position: fixed; bottom: 0; width: 100%; }
+        .tab-content { padding: 80px 20px; display: none; }
+        .tab-content.active { display: block; }
+        button { padding: 15px 30px; margin: 10px; border: none; border-radius: 25px; cursor: pointer; font-size: 16px; }
+        .btn-call { background: #4caf50; color: white; }
+        .btn-video { background: #2196f3; color: white; }
+        .btn-msg { background: #9c27b0; color: white; }
+        .controls { margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <span>خطنا الخاص</span>
+        <div><span class="status-dot"></span> متصل الآن</div>
+    </div>
+
+    <div id="call-tab" class="tab-content active">
+        <h2>الاتصال الآمن</h2>
+        <p>الرقم السري: 7770</p>
+        <div class="controls">
+            <button class="btn-call" onclick="startCall(false)">اتصال صوتي</button>
+            <button class="btn-video" onclick="startCall(true)">اتصال فيديو</button>
+        </div>
+        <div id="call-status"></div>
+    </div>
+
+    <div id="msg-tab" class="tab-content">
+        <h2>الرسائل الفورية</h2>
+        <div id="messages" style="height: 300px; overflow-y: scroll; background: #1e1e1e; padding: 10px; text-align: right; border-radius: 10px; margin-bottom: 10px;"></div>
+        <input type="text" id="msg-input" placeholder="اكتب رسالة..." style="padding: 10px; width: 70%; border-radius: 5px; border: none;">
+        <button class="btn-msg" onclick="sendMessage()">إرسال</button>
+    </div>
+
+    <div id="settings-tab" class="tab-content">
+        <h2>الإعدادات</h2>
+        <button onclick="requestPermissions()">تفعيل الأذونات (كاميرا/مايكروفون)</button>
+    </div>
+
+    <div class="nav">
+        <button onclick="switchTab('call-tab')">اتصال</button>
+        <button onclick="switchTab('msg-tab')">رسائل</button>
+        <button onclick="switchTab('settings-tab')">إعدادات</button>
+    </div>
+
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        function requestPermissions() {
+            navigator.mediaDevices.getUserMedia({ audio: true, video: true })
+                .then(() => alert("تم تفعيل الكاميرا والمايكروفون بنجاح."))
+                .catch(() => alert("تعذر الوصول للأذونات. تحقق من إعدادات المتصفح."));
+        }
+
+        function startCall(isVideo) {
+            document.getElementById('call-status').innerText = "جاري الاتصال بالطرف الآخر (انتظار الرد)...";
+            // محاكاة الاتصال الفعلي (لن يتم الرد تلقائياً)
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('msg-input');
+            const msgBox = document.getElementById('messages');
+            if (input.value.trim() !== "") {
+                msgBox.innerHTML += `<p style="background: #333; padding: 5px; border-radius: 5px;">${input.value}</p>`;
+                input.value = "";
+            }
+        }
+    </script>
+</body>
+</html>
